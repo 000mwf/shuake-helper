@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>刷课助手 · 设置</title>
+<style>
+  :root{--blue:#2b6cff;--ink:#0f172a;--sub:#64748b;--line:#e6ecf7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f7fd;color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  .hd{background:linear-gradient(135deg,#2b6cff,#0f4bd8 60%,#0a34a8);color:#fff;padding:22px 28px}
+  .hd h1{margin:0;font-size:20px;letter-spacing:.4px}
+  .hd p{margin:6px 0 0;opacity:.85;font-size:12.5px}
+  .wrap{max-width:880px;margin:20px auto 60px;padding:0 16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+  .card h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .card h2 .tag{font-size:11px;font-weight:500;color:var(--blue);background:#eaf1ff;padding:1px 7px;border-radius:6px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #eef2fa}
+  .row:first-of-type{border-top:0}
+  .row .k{font-size:13px}
+  .row .hint{color:var(--sub);font-size:11.5px;margin-top:2px}
+  input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;outline:none;background:#fff}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,108,255,.12)}
+  .w120{width:120px}.w90{width:90px}
+  .sw{position:relative;width:42px;height:23px;flex:0 0 auto}
+  .sw input{opacity:0;width:0;height:0;position:absolute}
+  .sw i{position:absolute;inset:0;background:#dbe3f0;border-radius:999px;transition:.18s;cursor:pointer}
+  .sw i:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sw input:checked+i{background:var(--blue)}
+  .sw input:checked+i:before{transform:translateX(19px)}
+  .btn{border:0;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;background:#eef2fb;color:#334155}
+  .btn.primary{background:linear-gradient(135deg,#2b6cff,#0f4bd8);color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--line)}
+  .btn.danger{background:#fee2e2;color:#b91c1c}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:500;font-size:11.5px}
+  code{background:#f1f5fd;padding:1px 5px;border-radius:5px;font-size:12px}
+  .foot{color:var(--sub);font-size:12px;text-align:center;margin-top:8px}
+  .toast{position:fixed;right:18px;bottom:18px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s}
+  .toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+  <div class="hd">
+    <h1>刷课助手 · 设置</h1>
+    <p>本地题库 + 自动刷课 + 自动答题 · 所有数据只存在本机浏览器里</p>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <h2>刷课</h2>
+      <div class="row"><div><div class="k">全自动模式</div><div class="hint">只决定“怎么刷”：自动切节 + 自动答题 + 走完补刷。它不会启动刷课</div></div><label class="sw"><input type="checkbox" data-key="autoMode"><i></i></label></div>
+      <div class="row"><div><div class="k">启动后自动运行（每个页面）</div><div class="hint">开启后刷新/切换页面仍保持运行状态；关掉则每次需要手动点「开始刷课」</div></div><label class="sw"><input type="checkbox" data-key="enabled"><i></i></label></div>
+      <div class="row"><div><div class="k">播放倍速</div></div>
+        <select data-key="speed" class="w120">
+          <option value="1">1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+          <option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="8">8x</option><option value="16">16x</option>
+        </select></div>
+      <div class="row"><div><div class="k">静音播放</div></div><label class="sw"><input type="checkbox" data-key="mute"><i></i></label></div>
+      <div class="row"><div><div class="k">播完自动下一节</div></div><label class="sw"><input type="checkbox" data-key="autoNext"><i></i></label></div>
+      <div class="row"><div><div class="k">防暂停 / 防挂机</div><div class="hint">页面失焦、切后台也能继续计时</div></div><label class="sw"><input type="checkbox" data-key="popupGuard"><i></i></label></div>
+      <div class="row"><div><div class="k">秒过模式</div><div class="hint">直接把播放位置跳到片尾，可能被判异常，默认关闭</div></div><label class="sw"><input type="checkbox" data-key="skipVideo"><i></i></label></div>
+    </div>
+
+    <div class="card">
+      <h2>答题</h2>
+      <div class="row"><div><div class="k">自动答题</div></div><label class="sw"><input type="checkbox" data-key="autoAnswer"><i></i></label></div>
+      <div class="row"><div><div class="k">作业/考试页自动作答</div></div><label class="sw"><input type="checkbox" data-key="solveWork"><i></i></label></div>
+      <div class="row"><div><div class="k">章节测验自动处理</div></div><label class="sw"><input type="checkbox" data-key="autoQuiz"><i></i></label></div>
+      <div class="row"><div><div class="k">答完自动提交</div></div><label class="sw"><input type="checkbox" data-key="autoSubmit"><i></i></label></div>
+      <div class="row"><div><div class="k">作答模式</div></div>
+        <select data-key="answerMode" class="w120">
+          <option value="auto">直接作答</option><option value="suggest">只提示不点</option><option value="off">关闭</option>
+        </select></div>
+      <div class="row"><div><div class="k">题库匹配阈值</div><div class="hint">0.80 较稳；调到 0.6 命中更多但更容易答错</div></div>
+        <input type="number" class="w90" data-key="minScore" min="0.5" max="1" step="0.01"></div>
+      <div class="row"><div><div class="k">每题间隔(ms)</div></div><input type="number" class="w90" data-key="quizDelay" min="80" step="50"></div>
+      <div class="row"><div><div class="k">下一节延迟(ms)</div></div><input type="number" class="w90" data-key="nextDelay" min="80" step="50"></div>
+    </div>
+
+    <div class="card">
+      <h2>在线题库源 <span class="tag">可选</span></h2>
+      <div class="hint" style="margin-bottom:8px">接口返回 JSON，示例：<code>{"data":[{"question":"题干","answer":"A"}]}</code>。地址里用 <code>{q}</code> 占位题目。</div>
+      <table id="prov-table">
+        <thead><tr><th>名称</th><th>地址</th><th>数组路径</th><th>题干字段</th><th>答案字段</th><th>启用</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="btns"><button class="btn ghost" id="add-prov">＋ 新增</button></div>
+    </div>
+
+    <div class="card">
+      <h2>截图 OCR <span class="tag">可选</span></h2>
+      <div class="row"><div><div class="k">启用 OCR</div><div class="hint">不启用也能截图，手动改题目文本即可</div></div><label class="sw"><input type="checkbox" id="ocr-enabled"><i></i></label></div>
+      <div class="row"><div><div class="k">验证码自动识别</div><div class="hint">超星弹【9010】验证码时自动 OCR 并提交，最多重试 3 次</div></div><label class="sw"><input type="checkbox" id="ocr-auto"><i></i></label></div>
+      <div class="row"><div><div class="k">接口地址</div></div><input type="text" id="ocr-url" placeholder="https://aip.baidubce.com/rest/2.0/ocr/v1/general_basic"></div>
+      <div class="row"><div><div class="k">百度 access_token</div></div><input type="text" id="ocr-token" placeholder="可选"></div>
+      <div class="row"><div><div class="k">结果路径</div></div><input type="text" id="ocr-path" placeholder="words_result"></div>
+    </div>
+
+    <div class="card">
+      <h2>AI 兜底答题 <span class="tag">题库没命中时</span></h2>
+      <div class="hint" style="margin-bottom:8px">默认先用网页版豆包，其次 DeepSeek（点「开始刷课」会打开新窗口，请先登录）。不登录只能用几次免费额度。API 方式需填 key。</div>
+      <div class="row"><div><div class="k">启用 AI 兜底</div></div><label class="sw"><input type="checkbox" id="ai-enabled"><i></i></label></div>
+      <div class="row"><div class="k">接入方式</div><select id="ai-provider" style="width:340px"></select></div>
+      <div class="row"><div class="k">兜底通道</div><select id="ai-fallback" style="width:340px"></select></div>
+      <div class="row"><div class="k">API Key</div><input type="text" id="ai-key" placeholder="网页版留空"></div>
+      <div class="row"><div class="k">模型名</div><input type="text" id="ai-model" placeholder="deepseek-chat / glm-4-flash / 豆包接入点ID"></div>
+      <div class="row"><div class="k">接口地址</div><input type="text" id="ai-base" placeholder="https://.../chat/completions"></div>
+      <div class="row"><div class="k">网页版地址</div><input type="text" id="ai-web" placeholder="https://www.doubao.com/chat/"></div>
+      <div class="row"><div class="k">超时(ms)</div><input type="number" id="ai-timeout" class="w120"></div>
+      <div class="btns">
+        <button class="btn primary" id="ai-test">测试 AI</button>
+        <button class="btn ghost" id="ai-open">打开网页版登录</button>
+      </div>
+      <div class="hint" id="ai-msg" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>题库文件</h2>
+      <div class="btns">
+        <button class="btn primary" id="import">导入 JSON</button>
+        <button class="btn ghost" id="export">导出 JSON</button>
+        <button class="btn danger" id="clear">清空题库</button>
+        <input type="file" id="file" accept=".json" style="display:none">
+      </div>
+      <div class="hint" id="bank-info" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>快捷键</h2>
+      <div class="row"><div class="k">显示/隐藏面板</div><code>Alt + S</code></div>
+      <div class="row"><div class="k">截图搜题</div><code>Alt + C</code></div>
+      <div class="row"><div class="k">开始/暂停刷课</div><code>Alt + A</code></div>
+      <div class="hint" style="margin-top:8px">改键位：地址栏输入 <code>edge://extensions/shortcuts</code></div>
+    </div>
+    <div class="card" id="donate">
+      <style>
+        #donate .qrs{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px}
+        #donate figure{margin:0;text-align:center;width:180px}
+        #donate img{width:180px;height:180px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+        #donate figcaption{margin-top:6px;font-size:13px;color:var(--sub)}
+        #donate figure.empty img{display:none}
+        #donate figure.empty::before{content:"收款码待添加";display:grid;place-items:center;width:180px;height:180px;border:1px dashed var(--line);border-radius:12px;color:var(--sub);font-size:12.5px;background:#fafcff}
+      </style>
+      <h2>赞助作者 <span class="tag">自愿</span></h2>
+      <div class="hint">插件免费使用，打赏完全自愿，不影响任何功能。如果它帮你省了时间，欢迎请作者喝杯咖啡。</div>
+      <div class="qrs">
+        <figure><img src="donate/wechat.png" alt="微信收款码"><figcaption>微信</figcaption></figure>
+        <figure><img src="donate/alipay.png" alt="支付宝收款码"><figcaption>支付宝</figcaption></figure>
+      </div>
+    </div>
+    <div class="foot">刷课助手 · 本地实现，无云端账号</div>
+  </div>
+  <div class="toast" id="toast"></div>
+<script src="options.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

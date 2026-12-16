@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.map
+.DS_Store
+Thumbs.db
+
+# 本地数据与调试产物，不要提交
+tmp/
+test/out/
+*.local.json
+.env

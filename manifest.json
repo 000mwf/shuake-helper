@@ -1,0 +1,131 @@
+{
+  "manifest_version": 3,
+  "name": "刷课助手",
+  "version": "1.15.50",
+  "description": "悬浮侧边栏搜题 + 超星/智慧树/川大继教院/职教云/WE Learn 自动刷课、自动答题、题库管理、截图搜题。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "cookies",
+    "alarms",
+    "contextMenus",
+    "downloads"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "刷课助手（Alt+S 显隐面板）",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+S" },
+      "description": "显示/隐藏侧边栏"
+    },
+    "screenshot-search": {
+      "suggested_key": { "default": "Alt+C" },
+      "description": "截图搜题"
+    },
+    "start-brush": {
+      "suggested_key": { "default": "Alt+A" },
+      "description": "开始/暂停自动刷课"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content/page-patch.js", "content/cxfont-map.json", "icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/page-patch.js", "content/nethook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/util.js",
+        "content/cxfont.js",
+        "content/platforms.js",
+        "content/bank.js",
+        "content/ai.js",
+        "content/quiz.js",
+        "content/player.js",
+        "content/captcha.js",
+        "content/core.js",
+        "content/webchat.js",
+        "content/ui.js",
+        "content/probe.js",
+        "content/direct.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

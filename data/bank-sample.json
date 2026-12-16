@@ -1,0 +1,10 @@
+[
+  { "q": "下列哪个是 HTTP 状态码 404 的含义？", "a": "B", "type": "single", "source": "sample" },
+  { "q": "TCP 是面向连接的协议。", "a": "√", "type": "judge", "source": "sample" },
+  { "q": "以下属于 HTTP 请求方法的有？", "a": "ABC", "type": "multi", "source": "sample" },
+  { "q": "OSI 参考模型共分为几层？", "a": "7", "type": "single", "source": "sample" },
+  { "q": "简述 TCP 三次握手的过程。", "a": "客户端发送 SYN；服务端回复 SYN+ACK；客户端再回 ACK，连接建立。", "type": "essay", "source": "sample" },
+  { "q": "IP 地址 192.168.1.1 属于哪一类地址？", "a": "C", "type": "single", "source": "sample" },
+  { "q": "DNS 的主要作用是把域名解析为 IP 地址。", "a": "√", "type": "judge", "source": "sample" },
+  { "q": "以下哪些属于传输层协议？", "a": "AB", "type": "multi", "source": "sample" }
+]
